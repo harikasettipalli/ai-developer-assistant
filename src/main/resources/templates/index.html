@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Developer Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div>
+            <h2>AI Developer Assistant</h2>
+            <small>Your Personal Interview Preparation Platform</small>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <span id="loginStatus">Guest Workspace</span>
+        <button id="logoutButton" class="logout-btn hidden">Logout</button>
+    </div>
+</header>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+            <span>⌂</span> Dashboard
+        </a>
+
+        <a href="#questions" class="nav-link" data-page="questions">
+            <span>▤</span> Interview Questions
+        </a>
+
+        <a href="#ai" class="nav-link" data-page="ai">
+            <span>✧</span> AI Assistant
+        </a>
+
+        <a href="#quiz" class="nav-link" data-page="quiz">
+            <span>⚡</span> Practice Quiz
+        </a>
+
+        <a href="#bookmarks" class="nav-link" data-page="bookmarks">
+            <span>◇</span> Bookmarks
+        </a>
+
+        <a href="#quizHistory" class="nav-link" data-page="quizHistory">
+            <span>◷</span> Quiz History
+        </a>
+
+        <!-- ADMIN USER MANAGEMENT -->
+        <a href="#adminUsers"
+           class="nav-link hidden"
+           id="adminUsersNav"
+           data-page="adminUsers">
+            <span>♙</span> User Management
+        </a>
+
+        <p class="menu-heading account-heading">ACCOUNT</p>
+
+        <a href="#profile" class="nav-link" data-page="profile">
+            <span>◎</span> My Profile
+        </a>
+
+        <a href="#account" class="nav-link" data-page="account">
+            <span>♙</span> Login / Register
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-view active">
+
+            <div class="dashboard-welcome">
+                <div>
+                    <span class="welcome-label">DEVELOPER WORKSPACE</span>
+                    <h1>Welcome, Developer!</h1>
+                    <p>Learn, practice and improve your development skills.</p>
+
+                    <a href="#questions" class="welcome-button"
+                       data-page="questions">
+                        Explore Workspace →
+                    </a>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Track your learning progress</p>
+                </div>
+
+                <span class="live-label">● Workspace Active</span>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card stat-blue">
+                    <div class="stat-top">
+                        <span>Total Questions</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+                    <h2 id="totalQuestions">0</h2>
+                    <small>Available questions</small>
+                </div>
+
+                <div class="stat-card stat-cyan">
+                    <div class="stat-top">
+                        <span>Bookmarks</span>
+                        <span class="stat-icon">◇</span>
+                    </div>
+                    <h2 id="totalBookmarks">0</h2>
+                    <small>Saved questions</small>
+                </div>
+
+                <div class="stat-card stat-purple">
+                    <div class="stat-top">
+                        <span>Quiz Attempts</span>
+                        <span class="stat-icon">⚡</span>
+                    </div>
+                    <h2 id="totalAttempts">0</h2>
+                    <small>Your practice activity</small>
+                </div>
+
+                <div class="stat-card stat-green">
+                    <div class="stat-top">
+                        <span>Average Score</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+                    <h2 id="averageScore">0%</h2>
+                    <small>Your performance</small>
+                </div>
+
+            </div>
+
+            <div class="quick-actions">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Continue your preparation</p>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+
+                    <a href="#questions" class="action-card"
+                       data-page="questions">
+                        <div class="action-icon blue-icon">▤</div>
+                        <h3>Interview Questions</h3>
+                        <p>Explore technical interview topics and answers.</p>
+                        <span class="action-arrow">Explore →</span>
+                    </a>
+
+                    <a href="#ai" class="action-card" data-page="ai">
+                        <div class="action-icon purple-icon">✧</div>
+                        <h3>AI Assistant</h3>
+                        <p>Get explanations for your technical doubts.</p>
+                        <span class="action-arrow">Ask AI →</span>
+                    </a>
+
+                    <a href="#quiz" class="action-card" data-page="quiz">
+                        <div class="action-icon cyan-icon">⚡</div>
+                        <h3>Practice Quiz</h3>
+                        <p>Test your knowledge with technical MCQs.</p>
+                        <span class="action-arrow">Start Quiz →</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- MY PROFILE -->
+        <section id="profile" class="page-view">
+
+            <div class="page-title">
+                <h1>My Profile</h1>
+                <p>View and manage your personal account information.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="ai-heading">
+                    <span class="ai-big-icon">◎</span>
+                    <div>
+                        <h2>Profile Information</h2>
+                        <p class="panel-description">
+                            Update your name and email address.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="profileMessage" class="panel-description">
+                    Your profile information will appear here.
+                </div>
+
+                <form id="profileForm">
+
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        id="profileName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        id="profileEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label>Account Role</label>
+                    <input
+                        type="text"
+                        id="profileRole"
+                        readonly
+                    >
+
+                    <div class="button-row">
+
+                        <button
+                            type="submit"
+                            id="profileSaveButton"
+                            class="primary-btn">
+                            Save Changes
+                        </button>
+
+                        <button
+                            type="button"
+                            id="profileRefreshButton"
+                            class="secondary-btn">
+                            Refresh Profile
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- ACCOUNT -->
+        <section id="account" class="page-view">
+
+            <div class="page-title">
+                <h1>Account</h1>
+                <p>Login or create an account to save quiz attempts.</p>
+            </div>
+
+            <div class="panel account-status-panel">
+                <h2>Account Status</h2>
+                <p id="accountMessage">
+                    Login or register to save your quiz attempts.
+                </p>
+            </div>
+
+            <div class="account-grid">
+
+                <div class="panel">
+                    <h2>Create Account</h2>
+                    <p class="panel-description">Register as a new user.</p>
+
+                    <form id="registerForm">
+                        <label>Full Name</label>
+                        <input type="text" id="registerName"
+                               placeholder="Enter your name" required>
+
+                        <label>Email</label>
+                        <input type="email" id="registerEmail"
+                               placeholder="Enter your email" required>
+
+                        <label>Password</label>
+                        <input type="password" id="registerPassword"
+                               placeholder="Create password" required>
+
+                        <button type="submit" class="primary-btn">
+                            Register
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>Welcome Back</h2>
+                    <p class="panel-description">Login to your account.</p>
+
+                    <form id="loginForm">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail"
+                               placeholder="Enter your email" required>
+
+                        <label>Password</label>
+                        <input type="password" id="loginPassword"
+                               placeholder="Enter your password" required>
+
+                        <button type="submit" class="primary-btn">
+                            Login
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTERVIEW QUESTIONS -->
+        <section id="questions" class="page-view">
+
+            <div class="page-title">
+                <h1>Interview Questions</h1>
+                <p>Manage and practice your technical interview questions.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Add / Update Question</h2>
+
+                <form id="questionForm">
+
+                    <label>Select Topic</label>
+                    <select id="topic" required>
+                        <option value="">Select Topic</option>
+                        <option value="Java">Java</option>
+                        <option value="OOP">OOP</option>
+                        <option value="Strings">Strings</option>
+                        <option value="Arrays">Arrays</option>
+                        <option value="Collections">Collections</option>
+                        <option value="Exceptions">Exceptions</option>
+                        <option value="Multithreading">Multithreading</option>
+                        <option value="Java 8">Java 8</option>
+                        <option value="JVM">JVM</option>
+                        <option value="JDBC">JDBC</option>
+                        <option value="SQL">SQL</option>
+                        <option value="Spring">Spring</option>
+                        <option value="Hibernate">Hibernate</option>
+                        <option value="REST API">REST API</option>
+                    </select>
+
+                    <label>Question</label>
+                    <textarea id="question"
+                              placeholder="Enter interview question"
+                              required></textarea>
+
+                    <label>Answer</label>
+                    <textarea id="answer"
+                              placeholder="Enter answer"
+                              required></textarea>
+
+                    <div class="button-row">
+                        <button type="submit" id="saveButton"
+                                class="primary-btn">
+                            Save Question
+                        </button>
+
+                        <button type="button" id="cancelEdit"
+                                class="secondary-btn hidden">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>All Questions</h2>
+
+                <div class="filter-row">
+                    <input type="text" id="search"
+                           placeholder="Search questions...">
+
+                    <select id="filterTopic">
+                        <option value="">All Topics</option>
+                        <option value="Java">Java</option>
+                        <option value="OOP">OOP</option>
+                        <option value="Strings">Strings</option>
+                        <option value="Arrays">Arrays</option>
+                        <option value="Collections">Collections</option>
+                        <option value="Exceptions">Exceptions</option>
+                        <option value="Multithreading">Multithreading</option>
+                        <option value="Java 8">Java 8</option>
+                        <option value="JVM">JVM</option>
+                        <option value="JDBC">JDBC</option>
+                        <option value="SQL">SQL</option>
+                        <option value="Spring">Spring</option>
+                        <option value="Hibernate">Hibernate</option>
+                        <option value="REST API">REST API</option>
+                    </select>
+                </div>
+
+                <div id="questionList"></div>
+            </div>
+        </section>
+
+        <!-- BOOKMARKS -->
+        <section id="bookmarks" class="page-view">
+
+            <div class="page-title">
+                <h1>Bookmarks</h1>
+                <p>Your saved interview questions.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Saved Questions</h2>
+                <div id="bookmarkList"></div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="ai" class="page-view">
+
+            <div class="page-title">
+                <h1>AI Assistant</h1>
+                <p>Your technical learning assistant.</p>
+            </div>
+
+            <div class="panel ai-panel">
+
+                <div class="ai-heading">
+                    <span class="ai-big-icon">✧</span>
+                    <div>
+                        <h2>Ask AI Assistant</h2>
+                        <p class="panel-description">
+                            Enter a topic and ask your technical question.
+                        </p>
+                    </div>
+                </div>
+
+                <label>Select Topic</label>
+                <select id="aiTopic">
+                    <option value="Java">Java</option>
+                    <option value="OOP">OOP</option>
+                    <option value="SQL">SQL</option>
+                    <option value="Spring">Spring</option>
+                    <option value="Collections">Collections</option>
+                    <option value="Arrays">Arrays</option>
+                    <option value="JDBC">JDBC</option>
+                    <option value="Hibernate">Hibernate</option>
+                    <option value="REST API">REST API</option>
+                </select>
+
+                <label>Your Question</label>
+                <textarea id="aiQuestion"
+                          placeholder="Ask your technical question here..."></textarea>
+
+                <button type="button" id="askAI" class="primary-btn">
+                    ✧ Generate Explanation
+                </button>
+
+                <div class="ai-answer">
+                    <h3>AI Response</h3>
+                    <div id="aiAnswer">
+                        Your explanation will appear here.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PRACTICE QUIZ -->
+        <section id="quiz" class="page-view">
+
+            <div class="page-title">
+                <h1>Practice Quiz</h1>
+                <p>Test your technical knowledge and improve your score.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Configure Your Quiz</h2>
+
+                <div class="quiz-settings">
+
+                    <div>
+                        <label>Choose Topic</label>
+                        <select id="quizTopic">
+                            <option value="Java">Java</option>
+                            <option value="OOP">OOP</option>
+                            <option value="SQL">SQL</option>
+                            <option value="Collections">Collections</option>
+                            <option value="Arrays">Arrays</option>
+                            <option value="Strings">Strings</option>
+                            <option value="Exceptions">Exceptions</option>
+                            <option value="Multithreading">Multithreading</option>
+                            <option value="Java 8">Java 8</option>
+                            <option value="JVM">JVM</option>
+                            <option value="JDBC">JDBC</option>
+                            <option value="Spring">Spring</option>
+                            <option value="Hibernate">Hibernate</option>
+                            <option value="REST API">REST API</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Difficulty</label>
+                        <select id="quizDifficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Number of Questions</label>
+                        <select id="quizCount">
+                            <option value="5">5 Questions</option>
+                            <option value="8">8 Questions</option>
+                            <option value="10">10 Questions</option>
+                            <option value="15">15 Questions</option>
+                            <option value="20">20 Questions</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="button" id="startQuiz" class="primary-btn">
+                    ⚡ Start Quiz
+                </button>
+            </div>
+
+            <div id="quizArea" class="quiz-area"></div>
+        </section>
+
+        <!-- QUIZ HISTORY -->
+        <section id="quizHistory" class="page-view">
+
+            <div class="page-title">
+                <h1>Quiz History</h1>
+                <p>Review your previous quiz attempts.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="history-heading">
+                    <h2>Your Attempts</h2>
+
+                    <button type="button" id="loadHistory"
+                            class="secondary-btn">
+                        Refresh History
+                    </button>
+                </div>
+
+                <div id="historyAnalytics" class="history-analytics">
+
+                    <div class="history-summary">
+
+                        <div class="history-stat">
+                            <span>Total Attempts</span>
+                            <strong id="historyTotalAttempts">0</strong>
+                        </div>
+
+                        <div class="history-stat">
+                            <span>Average Score</span>
+                            <strong id="historyAverageScore">0%</strong>
+                        </div>
+
+                        <div class="history-stat">
+                            <span>Best Score</span>
+                            <strong id="historyBestScore">0%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="history-chart-card">
+                        <h3>Overall Quiz Performance</h3>
+
+                        <div id="historyPieChart" class="pie-chart">
+                            <div class="pie-chart-center">
+                                <strong id="historyAccuracy">0%</strong>
+                                <span>Accuracy</span>
+                            </div>
+                        </div>
+
+                        <div id="historyChartLegend" class="chart-legend"></div>
+                    </div>
+
+                </div>
+
+                <div id="historyList"></div>
+
+            </div>
+        </section>
+
+        <!-- ADMIN USER MANAGEMENT -->
+        <section id="adminUsers" class="page-view">
+
+            <div class="page-title">
+                <h1>User Management</h1>
+                <p>View registered users and manage their account roles.</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card stat-blue">
+                    <div class="stat-top">
+                        <span>Total Users</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+                    <h2 id="adminTotalUsers">0</h2>
+                    <small>Registered accounts</small>
+                </div>
+
+                <div class="stat-card stat-purple">
+                    <div class="stat-top">
+                        <span>Administrators</span>
+                        <span class="stat-icon">♛</span>
+                    </div>
+                    <h2 id="adminTotalAdmins">0</h2>
+                    <small>Admin accounts</small>
+                </div>
+
+                <div class="stat-card stat-cyan">
+                    <div class="stat-top">
+                        <span>Students</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+                    <h2 id="adminTotalStudents">0</h2>
+                    <small>Student accounts</small>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="history-heading">
+                    <div>
+                        <h2>Registered Users</h2>
+                        <p class="panel-description">
+                            View accounts and update user roles.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            id="refreshUsers"
+                            class="secondary-btn">
+                        Refresh Users
+                    </button>
+                </div>
+
+                <div class="filter-row">
+                    <input type="text"
+                           id="adminUserSearch"
+                           placeholder="Search by name or email...">
+                </div>
+
+                <div id="adminUserMessage"></div>
+
+                <div class="table-responsive">
+                    <table id="adminUsersTable">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Current Role</th>
+                                <th>Manage Role</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminUserList">
+                            <tr>
+                                <td colspan="5">
+                                    Login as Admin to view registered users.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<footer class="footer">
+    <p>AI Developer Assistant © 2026 | Built for Developer Learning</p>
+</footer>
+
+<script src="/js/script.js"></script>
+
+<script>
+    const navigationLinks = document.querySelectorAll(".nav-link");
+    const pageSections = document.querySelectorAll(".page-view");
+
+    function showPage(pageId) {
+
+        const selectedPage = document.getElementById(pageId);
+
+        const selectedLink = document.querySelector(
+            '.nav-link[data-page="' + pageId + '"]'
+        );
+
+        if (!selectedPage || !selectedLink) {
+            return;
+        }
+
+        // Prevent opening Admin User Management if its link is hidden.
+        if (selectedLink.classList.contains("hidden")) {
+            pageId = "dashboard";
+        }
+
+        pageSections.forEach(section =>
+            section.classList.remove("active")
+        );
+
+        navigationLinks.forEach(link =>
+            link.classList.remove("active")
+        );
+
+        const page = document.getElementById(pageId);
+
+        const link = document.querySelector(
+            '.nav-link[data-page="' + pageId + '"]'
+        );
+
+        if (page && link) {
+            page.classList.add("active");
+            link.classList.add("active");
+            history.replaceState(null, "", "#" + pageId);
+        }
+    }
+
+    document.querySelectorAll("[data-page]").forEach(link => {
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+            showPage(this.dataset.page);
+        });
+    });
+
+    const initialPage = location.hash.substring(1);
+    const validPage = document.getElementById(initialPage);
+
+    if (validPage && validPage.classList.contains("page-view")) {
+        showPage(initialPage);
+    } else {
+        showPage("dashboard");
+    }
+</script>
+
+</body>
+</html>
